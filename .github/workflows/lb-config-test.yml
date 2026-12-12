@@ -1,0 +1,28 @@
+name: Test lb config (cepat)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasang live-build TERBARU dari sumbernya
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap cpio squashfs-tools xorriso mtools dosfstools make gettext \
+            grub-efi-amd64-bin grub-pc-bin syslinux syslinux-utils isolinux ubuntu-keyring git
+          git clone --depth 1 https://salsa.debian.org/live-team/live-build.git /tmp/lb
+          sudo make -C /tmp/lb install
+          lb --version || true
+      - name: Opsi lb config yang tersedia
+        run: lb config --help 2>&1 | grep -E -- '--(mode|bootloaders|bootloader|initramfs|updates|security|chroot-squashfs|apt-recommends|debian-installer|memtest|iso-volume|iso-application|bootappend-live|architectures|archive-areas|mirror-bootstrap|linux-flavours|binary-image)' || true
+      - name: lb config dengan auto/config
+        working-directory: live-build
+        env:
+          CODENAME: resolute
+        run: |
+          lb config
+          echo "=== config/ hasil ==="
+          ls config
