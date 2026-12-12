@@ -28,3 +28,10 @@ jobs:
           ls config
           echo "=== MIRROR / ARCHIVE variabel ==="
           grep -hE 'MIRROR|ARCHIVE|SECURITY|UPDATES|BACKPORTS|DISTRIBUTION|MODE' config/bootstrap config/chroot config/common config/binary | sort -u
+          echo "=== lb_chroot_archives ==="
+          grep -nE 'sources|deb |URI|Types|signed|ubuntu|MODE|PARENT' /usr/lib/live/build/lb_chroot_archives | head -80
+          echo "=== functions: Apt_options / sources ==="
+          grep -rnE 'ubuntu' /usr/lib/live/build/lb_chroot_archives /usr/lib/live/build/lb_chroot_apt /usr/lib/live/functions.sh 2>/dev/null | head -20
+          echo "=== config/archives + apt ==="
+          ls -la config/archives config/apt || true
+          grep -hE 'PARENT|SECURITY|ARCHIVE' config/* 2>/dev/null | sort -u | head -40
