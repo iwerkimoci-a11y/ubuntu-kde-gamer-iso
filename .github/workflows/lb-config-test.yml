@@ -26,3 +26,5 @@ jobs:
           lb config
           echo "=== config/ hasil ==="
           ls config
+          echo "=== MIRROR / ARCHIVE variabel ==="
+          grep -hE 'MIRROR|ARCHIVE|SECURITY|UPDATES|BACKPORTS|DISTRIBUTION|MODE' config/bootstrap config/chroot config/common config/binary | sort -u
