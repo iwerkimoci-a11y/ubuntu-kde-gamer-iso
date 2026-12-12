@@ -1,0 +1,11 @@
+# Hanya dipakai saat membangun ISO (installer + bootloader)
+casper
+calamares
+calamares-settings-kubuntu
+grub-common
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Konfigurasi live-build. CODENAME bisa diganti lewat env (default: resolute = Ubuntu 26.04 LTS).
+CODENAME="${CODENAME:-resolute}"
+MIRROR="http://archive.ubuntu.com/ubuntu/"
+
+lb config noauto \
+  --mode ubuntu \
+  --distribution "$CODENAME" \
+  --architectures amd64 \
+  --archive-areas "main restricted universe multiverse" \
+  --mirror-bootstrap "$MIRROR" \
+  --mirror-chroot "$MIRROR" \
+  --mirror-binary "$MIRROR" \
+  --linux-flavours generic \
+  --binary-images iso-hybrid \
+  --bootloaders "grub-efi,syslinux" \
+  --debian-installer none \
+  --memtest none \
+  --apt-recommends false \
+  --security true \
+  --updates true \
+  --chroot-squashfs-compression-type zstd \
+  --iso-volume "GamerKDE" \
+  --iso-application "Ubuntu KDE Gamer" \
+  --bootappend-live "boot=casper quiet splash ---" \
+  "${@}"

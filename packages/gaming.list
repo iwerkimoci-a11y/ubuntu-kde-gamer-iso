@@ -1,0 +1,15 @@
+# Game optimizer (TANPA Steam / launcher apa pun)
+gamemode
+mangohud
+vkbasalt
+goverlay
+mesa-vulkan-drivers
+mesa-va-drivers
+mesa-utils
+vulkan-tools
+libvulkan1
+libgl1-mesa-dri
+ubuntu-drivers-common
+zram-tools
+earlyoom
+irqbalance

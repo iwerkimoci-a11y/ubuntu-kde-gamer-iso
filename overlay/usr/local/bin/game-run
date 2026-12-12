@@ -1,0 +1,5 @@
+#!/bin/sh
+# Jalankan game/aplikasi dengan GameMode. Tambah --hud untuk overlay MangoHud.
+# Contoh: game-run ./game      |      game-run --hud ./game
+if [ "$1" = "--hud" ]; then shift; exec gamemoderun mangohud "$@"; fi
+exec gamemoderun "$@"

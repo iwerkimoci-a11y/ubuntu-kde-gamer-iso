@@ -1,0 +1,103 @@
+name: Build ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      codename:
+        description: "Codename Ubuntu LTS (26.04 = resolute, 24.04 = noble)"
+        default: "resolute"
+      publish_release:
+        description: "Upload hasil ke GitHub Release"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  CODENAME: ${{ github.event.inputs.codename || 'resolute' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lega-kan disk runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+
+      - name: Pasang live-build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso mtools dosfstools \
+            grub-efi-amd64-bin grub-pc-bin syslinux syslinux-utils isolinux ubuntu-keyring
+          # debootstrap lama belum kenal rilis baru -> pakai skrip Ubuntu yang sama
+          sudo ln -sf gutsy "/usr/share/debootstrap/scripts/${CODENAME}"
+
+      - name: Saring paket (cek ada di Ubuntu ${{ env.CODENAME }})
+        run: |
+          docker run --rm -e GITHUB_ACTIONS -v "$PWD:/w" "ubuntu:${CODENAME}" \
+            bash /w/scripts/filter-packages.sh /w/packages /w/filtered
+
+      - name: Susun konfigurasi live-build
+        run: |
+          mkdir -p live-build/config/package-lists
+          cp -a overlay/. live-build/config/includes.chroot_after_packages/
+          for f in filtered/*.list; do
+            cp "$f" "live-build/config/package-lists/$(basename "$f" .list).list.chroot"
+          done
+
+      - name: Build ISO
+        working-directory: live-build
+        run: |
+          sudo -E lb config
+          sudo -E lb build 2>&1 | tee ../build.log
+          ls -la
+
+      - name: Siapkan hasil
+        run: |
+          ISO="gamerkde-${CODENAME}-$(date +%Y%m%d).iso"
+          sudo mv live-build/live-image-amd64.hybrid.iso "$ISO"
+          sudo chown "$USER" "$ISO"
+          sha256sum "$ISO" > "$ISO.sha256"
+          echo "ISO=$ISO" >> "$GITHUB_ENV"
+          ls -lh "$ISO"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iso-${{ env.CODENAME }}
+          path: |
+            ${{ env.ISO }}
+            ${{ env.ISO }}.sha256
+          compression-level: 0
+          retention-days: 7
+
+      - name: Log build (kalau gagal)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+
+      - name: Release
+        if: github.event.inputs.publish_release == 'true' || startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="iso-$(date +%Y%m%d-%H%M)"
+          [[ "${GITHUB_REF}" == refs/tags/* ]] && TAG="${GITHUB_REF#refs/tags/}"
+          FILES=("$ISO.sha256")
+          # Batas aset Release = 2 GiB per file -> pecah kalau lebih besar
+          if [[ $(stat -c %s "$ISO") -gt 2040109465 ]]; then
+            split -b 1900M -d "$ISO" "$ISO.part"
+            FILES+=("$ISO".part*)
+            NOTE="ISO dipecah. Gabungkan: cat $ISO.part* > $ISO"
+          else
+            FILES+=("$ISO"); NOTE="ISO utuh."
+          fi
+          gh release create "$TAG" "${FILES[@]}" --title "$TAG" --notes "$NOTE"

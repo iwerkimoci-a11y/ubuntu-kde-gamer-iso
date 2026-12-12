@@ -1,0 +1,27 @@
+# Dasar sistem
+sudo
+curl
+wget
+git
+python3
+nano
+htop
+fastfetch
+bash-completion
+ca-certificates
+xdg-utils
+network-manager
+apparmor
+ufw
+locales
+language-pack-en
+language-pack-id
+tzdata
+console-setup
+keyboard-configuration
+linux-firmware
+intel-microcode
+amd64-microcode
+ntfs-3g
+exfatprogs
+os-prober
