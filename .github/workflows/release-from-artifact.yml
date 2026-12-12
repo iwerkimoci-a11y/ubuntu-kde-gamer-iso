@@ -1,0 +1,45 @@
+name: Release dari Artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID run Build ISO yang artifact-nya mau dirilis"
+        required: true
+      artifact:
+        description: "Nama artifact"
+        default: "iso-resolute"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ inputs.run_id }}" -R "$GITHUB_REPOSITORY" -n "${{ inputs.artifact }}" -D dl
+          ls -lh dl
+      - name: Buat Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dl
+          ISO=$(ls *.iso | head -1)
+          TAG="iso-$(date +%Y%m%d-%H%M)"
+          FILES=("$ISO.sha256")
+          if [[ $(stat -c %s "$ISO") -gt 2040109465 ]]; then
+            split -b 1900M -d "$ISO" "$ISO.part"
+            rm "$ISO"
+            FILES+=("$ISO".part*)
+            NOTE="ISO dipecah karena batas 2 GiB per file di Release. Gabungkan: cat $ISO.part* > $ISO lalu cek: sha256sum -c $ISO.sha256. Belum diuji boot."
+          else
+            FILES+=("$ISO"); NOTE="Belum diuji boot."
+          fi
+          gh release create "$TAG" "${FILES[@]}" -R "$GITHUB_REPOSITORY" --title "$TAG" --notes "$NOTE"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json url --jq .url
