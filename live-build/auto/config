@@ -18,6 +18,8 @@ lb config noauto \
   --memtest none \
   --apt-recommends false \
   --security true \
+  --mirror-chroot-security "http://security.ubuntu.com/ubuntu/" \
+  --mirror-binary-security "http://security.ubuntu.com/ubuntu/" \
   --updates true \
   --chroot-squashfs-compression-type zstd \
   --iso-volume "GamerKDE" \

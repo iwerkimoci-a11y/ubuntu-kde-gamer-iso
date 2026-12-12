@@ -57,6 +57,7 @@ jobs:
       - name: Build ISO
         working-directory: live-build
         run: |
+          set -o pipefail
           sudo -E lb config
           sudo -E lb build 2>&1 | tee ../build.log
           ls -la
@@ -64,7 +65,9 @@ jobs:
       - name: Siapkan hasil
         run: |
           ISO="gamerkde-${CODENAME}-$(date +%Y%m%d).iso"
-          sudo mv live-build/live-image-amd64.hybrid.iso "$ISO"
+          SRC=$(ls live-build/*.iso | head -1)
+          echo "ISO ditemukan: $SRC"
+          sudo mv "$SRC" "$ISO"
           sudo chown "$USER" "$ISO"
           sha256sum "$ISO" > "$ISO.sha256"
           echo "ISO=$ISO" >> "$GITHUB_ENV"
@@ -79,8 +82,8 @@ jobs:
           compression-level: 0
           retention-days: 7
 
-      - name: Log build (kalau gagal)
-        if: failure()
+      - name: Log build
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log
