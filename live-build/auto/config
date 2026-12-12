@@ -27,7 +27,7 @@ lb config noauto \
   --parent-mirror-binary "$MIRROR" \
   --parent-mirror-binary-security "$SECMIRROR" \
   --updates true \
-  --chroot-squashfs-compression-type zstd \
+  --chroot-squashfs-compression-type xz \
   --iso-volume "GamerKDE" \
   --iso-application "Ubuntu KDE Gamer" \
   --bootappend-live "boot=live components quiet splash" \

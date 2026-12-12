@@ -111,7 +111,7 @@ jobs:
           [[ "${GITHUB_REF}" == refs/tags/* ]] && TAG="${GITHUB_REF#refs/tags/}"
           FILES=("$ISO.sha256")
           # Batas aset Release = 2 GiB per file -> pecah kalau lebih besar
-          if [[ $(stat -c %s "$ISO") -gt 2040109465 ]]; then
+          if [[ $(stat -c %s "$ISO") -gt 2147000000 ]]; then
             split -b 1900M -d "$ISO" "$ISO.part"
             FILES+=("$ISO".part*)
             NOTE="ISO dipecah. Gabungkan: cat $ISO.part* > $ISO"
