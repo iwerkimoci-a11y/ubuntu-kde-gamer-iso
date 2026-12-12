@@ -1,0 +1,7 @@
+#!/bin/sh
+# Peluncur RPCS3 (AppImage). Kalau FUSE tidak ada, ekstrak otomatis.
+APP=/opt/rpcs3/rpcs3.AppImage
+if [ -e /dev/fuse ] && { [ -e /usr/lib/x86_64-linux-gnu/libfuse.so.2 ] || [ -e /lib/x86_64-linux-gnu/libfuse.so.2 ]; }; then
+  exec "$APP" "$@"
+fi
+exec "$APP" --appimage-extract-and-run "$@"

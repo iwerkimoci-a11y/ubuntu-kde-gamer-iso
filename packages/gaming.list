@@ -13,3 +13,4 @@ ubuntu-drivers-common
 zram-tools
 earlyoom
 irqbalance
+libfuse2t64

@@ -6,6 +6,7 @@ Repo ini membangun ISO **Ubuntu LTS (default 26.04 "resolute")** dengan **KDE Pl
 - **Desktop**: KDE Plasma, SDDM, PipeWire, Discover + Flatpak, font & ikon, animasi KDE dipercepat, latensi compositor rendah.
 - **Game optimizer**: GameMode, MangoHud, vkBasalt, GOverlay, Vulkan/Mesa, zram (zstd), earlyoom, sysctl tuning (`vm.max_map_count`, BBR, dll.), I/O scheduler udev rules. Pakai `game-run ./game` (atau `game-run --hud ./game`).
 - **GRUB**: tema sendiri yang ringan (warna polos + 1 PNG 1x1, tanpa gambar background besar) supaya cepat dirender CPU.
+- **RPCS3** (emulator PS3, AppImage resmi) sudah terpasang di `/opt/rpcs3`; jalankan `rpcs3` atau lewat menu. **Firmware PS3 tidak ikut dibundel** (hak cipta Sony): buka RPCS3 -> *File -> Install Firmware*, ia mengunduhnya langsung dari server resmi Sony.
 - **Tidak ada** Steam, Lutris, Heroic, dll. (bisa kamu pasang sendiri via Flatpak).
 
 ## Build ISO

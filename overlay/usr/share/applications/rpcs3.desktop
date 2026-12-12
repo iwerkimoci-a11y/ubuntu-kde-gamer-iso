@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=RPCS3
+Comment=Emulator PlayStation 3
+Exec=/usr/local/bin/game-run /usr/local/bin/rpcs3 %U
+Icon=applications-games
+Terminal=false
+Categories=Game;Emulator;

@@ -2,3 +2,4 @@
 *.part*
 build.log
 filtered/
+overlay/opt/rpcs3/*.AppImage

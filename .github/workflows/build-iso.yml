@@ -46,6 +46,19 @@ jobs:
           docker run --rm -e GITHUB_ACTIONS -v "$PWD:/w" "ubuntu:${CODENAME}" \
             bash /w/scripts/filter-packages.sh /w/packages /w/filtered
 
+      - name: Unduh RPCS3 terbaru (AppImage resmi)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL=$(gh api repos/RPCS3/rpcs3-binaries-linux/releases/latest \
+                --jq '.assets[] | select(.name|test("linux64\\.AppImage$")) | .browser_download_url' | head -1)
+          echo "RPCS3: $URL"
+          test -n "$URL"
+          mkdir -p overlay/opt/rpcs3
+          curl -fL --retry 5 -o overlay/opt/rpcs3/rpcs3.AppImage "$URL"
+          chmod +x overlay/opt/rpcs3/rpcs3.AppImage
+          ls -lh overlay/opt/rpcs3/
+
       - name: Susun konfigurasi live-build
         run: |
           mkdir -p live-build/config/package-lists
