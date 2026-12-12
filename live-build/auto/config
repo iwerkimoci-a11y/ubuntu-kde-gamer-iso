@@ -2,6 +2,7 @@
 # Konfigurasi live-build. CODENAME bisa diganti lewat env (default: resolute = Ubuntu 26.04 LTS).
 CODENAME="${CODENAME:-resolute}"
 MIRROR="http://archive.ubuntu.com/ubuntu/"
+SECMIRROR="http://security.ubuntu.com/ubuntu/"
 
 lb config noauto \
   --mode ubuntu \
@@ -18,8 +19,13 @@ lb config noauto \
   --memtest none \
   --apt-recommends false \
   --security true \
-  --mirror-chroot-security "http://security.ubuntu.com/ubuntu/" \
-  --mirror-binary-security "http://security.ubuntu.com/ubuntu/" \
+  --mirror-chroot-security "$SECMIRROR" \
+  --mirror-binary-security "$SECMIRROR" \
+  --parent-mirror-bootstrap "$MIRROR" \
+  --parent-mirror-chroot "$MIRROR" \
+  --parent-mirror-chroot-security "$SECMIRROR" \
+  --parent-mirror-binary "$MIRROR" \
+  --parent-mirror-binary-security "$SECMIRROR" \
   --updates true \
   --chroot-squashfs-compression-type zstd \
   --iso-volume "GamerKDE" \
