@@ -11,7 +11,7 @@ jobs:
       - name: Pasang live-build TERBARU dari sumbernya
         run: |
           sudo apt-get update
-          sudo apt-get install -y debootstrap cpio squashfs-tools xorriso mtools dosfstools make gettext \
+          sudo apt-get install -y debootstrap cpio squashfs-tools xorriso mtools dosfstools make gettext po4a \
             grub-efi-amd64-bin grub-pc-bin syslinux syslinux-utils isolinux ubuntu-keyring git
           git clone --depth 1 https://salsa.debian.org/live-team/live-build.git /tmp/lb
           sudo make -C /tmp/lb install
