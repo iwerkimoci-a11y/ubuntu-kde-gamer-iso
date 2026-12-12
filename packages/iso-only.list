@@ -1,7 +1,10 @@
-# Hanya dipakai saat membangun ISO (installer + bootloader)
-casper
+# Hanya dipakai saat membangun ISO (live system + installer + bootloader)
+live-boot
+live-config
+live-config-systemd
+live-tools
 calamares
-calamares-settings-kubuntu
+calamares-settings-debian
 grub-common
 grub2-common
 grub-pc-bin
